@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Employee Detail{% endblock %}
+{% block content %}
+<h2>{{ employee.surname }} {{ employee.first_name }}</h2>
+<ul class="list-group">
+  <li class="list-group-item"><strong>Personnel ID:</strong> {{ employee.personnel_id_no }}</li>
+  <li class="list-group-item"><strong>Mobile Phone:</strong> {{ employee.mobile_phone }}</li>
+  <li class="list-group-item"><strong>Address:</strong> {{ employee.address }}</li>
+  <li class="list-group-item"><strong>Marital Status:</strong> {{ employee.marital_status }}</li>
+</ul>
+<a href="{% url 'employees-list' %}" class="btn btn-secondary mt-3">Back to list</a>
+{% endblock %}

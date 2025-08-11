@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    p{
+        color: black;
+        font-size: 20px;
+        
+
+
+    }
+</style>
+
+<div class="container mt-4">
+    <!-- Dashboard Header -->
+    <div class="d-flex align-items-center mb-4 p-3 rounded" style="background-color: #e6f4f1;">
+        <img src="{% static 'images/hospital_logo.jpg' %}" alt="Hospital Logo" class="me-3" style="width: 60px; border-radius:20px;">
+        <div>
+            <h2 class="mb-0" style="color: #00796b;">Hospital EMS</h2>
+            <small class="text-muted">Welcome, {{ request.user.get_full_name }}</small>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white" style="background-color: #00796b;">
+                <div class="card-body">
+                    <a class="nav-link" href="/admin">Admin Dashboard</a>
+                    <h3>{{ total_employees }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white" style="background-color: #0288d1;">
+                <div class="card-body">
+                    <a class="nav-link" href={% url 'employees-list' %}>Employees</a>
+                    <h3>{{ total_doctors }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white" style="background-color: #388e3c;">
+                <div class="card-body">
+                    <h5><a class="nav-link" href="{% url 'leave-list' %}">Leave Details</Details></a></h5>
+                    <h3></h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white" style="background-color: #f57c00;">
+                <div class="card-body">
+                    <h5><a class="nav-link" href="{% url 'salary-list' %}">Salary</a></h5>
+    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Hires -->
+    <div class="card mb-4">
+        <div class="card-header" style="background-color: #00796b; color: white;">Security</div>
+        <div class="card-body">
+            <!--write content here-->
+            <p>This system is protected by security measures to prevent unauthorized access. Users are responsible
+                 for maintaining the security and confidentiality of their login credentials.</P>
+            
+        </div>
+    </div>
+
+    <!-- Leave Requests -->
+    <div class="card mb-4">
+        <div class="card-header" style="background-color: #0288d1; color: white;">Data Handling</div>
+        <div class="card-body">
+            <!--write content here-->
+            <p>All data in this system is protected in accordance with applicable laws and regulations. 
+                Users are expected to handle data with care and confidentiality.</p>
+        </div>
+    </div>
+
+    <!-- Salary Overview -->
+    <div class="card">
+        <div class="card-header" style="background-color: #388e3c; color: white;">Salary Data</div>
+        <div class="card-body">
+             <!--write content here-->
+             <p>Ensur that the data you are entering is accurate and authorize by the hospital management</p>
+             <p>Note that employee salary  data is  confidencial and must be handle with integity </p>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

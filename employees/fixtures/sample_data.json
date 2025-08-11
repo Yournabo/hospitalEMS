@@ -1,0 +1,55 @@
+[
+  {
+    "model": "employees.employee",
+    "pk": 1,
+    "fields": {
+      "personnel_id_no": "EMP001",
+      "surname": "Kusi",
+      "first_name": "Yaw",
+      "middle_name": "",
+      "day_of_birth": 1,
+      "month_of_birth": 1,
+      "year_of_birth": 1990,
+      "city": "Sunyani",
+      "postal_code": "BP123",
+      "address": "12 Market St",
+      "gender": "Male",
+      "marital_status": "Single",
+      "mobile_phone": "+233501234567",
+      "home_phone": ""
+    }
+  },
+  {
+    "model": "employees.salaryinfo",
+    "pk": 1,
+    "fields": {
+      "employee": 1,
+      "basic_salary": "1200.00",
+      "shift_allowance": "50.00",
+      "call_duty_allowance": "20.00",
+      "contract_addition": "0.00",
+      "snr_union_dues": "10.00",
+      "cont_pension_due": "30.00",
+      "transport_allowance": "100.00",
+      "housing_allowance": "200.00",
+      "hazard_allowance": "0.00",
+      "utility_allowance": "15.00",
+      "meal_subsidy": "25.00",
+      "omo_incentive": "0.00",
+      "furniture_allowance": "0.00"
+    }
+  },
+  {
+    "model": "employees.leaverequest",
+    "pk": 1,
+    "fields": {
+      "employee": 1,
+      "start_date": "2025-08-01",
+      "end_date": "2025-08-05",
+      "reason": "Family event",
+      "status": "A",
+      "applied_on": "2025-07-20T10:00:00Z",
+      "approved_on": "2025-07-21T09:00:00Z"
+    }
+  }
+]

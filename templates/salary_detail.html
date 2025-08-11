@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Salary Details{% endblock %}
+{% block content %}
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  .container-center {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center;     /* Center vertically */
+    min-height: 80vh;        /* Take most of the viewport height */
+  }
+
+  .card {
+    background: white;
+    padding: 20px;
+    width: 750px;
+    border-radius: 20px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .card-body p {
+    margin: 10px 0;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  h1{
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  h2{
+    text-align: left;
+    margin-bottom: 10px;
+  }
+  h3{
+    text-align: right;
+    margin-bottom: 10px;
+    font-size: 20px;
+
+  }
+  p{
+    display: flex;
+  }
+</style>
+
+<div class="container-center">
+  {% if salary %}
+  <div class="card">
+    <h1>Salary Details</h1>
+    <div class="card-body">
+      <p><strong>Employee:</strong> <br> <h2>{{ salary.employee.surname }} {{ salary.employee.first_name }}</h2></p>
+      <p><strong>Basic Salary:</strong> <h3>{{ salary.basic_salary }}</h3></p>
+      <p><strong>Transport Allowance:</strong><h3> {{ salary.transport_allowance }}</h3></p>
+      <p><strong>Housing Allowance:</strong> <h3>{{ salary.housing_allowance }}</h3></p>
+      <p><strong>Shift Allowance:</strong> <h3>{{ salary.shift_allowance }}</h3></p>
+      <p><strong>Call Duty Allowance:</strong> <h3>{{ salary.call_duty_allowance }}</h3></p>
+      <p><strong>Contract Addition:</strong> <h3>{{ salary.contract_addition }}</h3></p>
+      <p><strong>Hazard Allowance:</strong> <h3>{{ salary.hazard_allowance }}</h3></p>
+      <p><strong>Utility Allowance:</strong> <h3>{{ salary.utility_allowance }}</h3></p>
+      <p><strong>Meal Subsidy:</strong> <h3>{{ salary.meal_subsidy }}</h3></p>
+      <p><strong>OMO Incentive:</strong> <h3>{{ salary.omo_incentive }}</h3></p>
+      <p><strong>Furniture Allowance:</strong> <h3>{{ salary.furniture_allowance }}</h3></p>
+      <hr/>
+      <p><strong>Net Pay</strong> <h3>{{salary.basic_salary|add:salary.transport_allowance|add:salary.housing_allowance|add:salary.shift_allowance|add:salary.call_duty_allowance|add:salary.contract_addition|add:salary.hazard_allowance|add:salary.utility_allowance|add:salary.meal_subsidy|add:salary.omo_incentive|add:salary.furniture_allowance|floatformat:2}}</h3></p>
+    </div>
+  </div>
+  {% else %}
+    <p>No salary info available.</p>
+  {% endif %}
+</div>
+{% endblock %}

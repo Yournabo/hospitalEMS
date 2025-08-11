@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Welcome, {{ employee.full_name }}</h2>
+    <hr>
+
+    <!-- Profile Info -->
+    <div class="card mb-3">
+        <div class="card-header">My Profile</div>
+        <div class="card-body">
+            <p><strong>Email:</strong> {{ employee.user.email }}</p>
+            <p><strong>Department:</strong> {{ employee.department }}</p>
+            <p><strong>Position:</strong> {{ employee.position }}</p>
+        </div>
+    </div>
+
+    <!-- Salary Info -->
+    {% if salary %}
+    <div class="card mb-3">
+        <div class="card-header">My Salary</div>
+        <div class="card-body">
+            <p><strong>Basic Salary:</strong> {{ salary.basic_salary }}</p>
+            <p><strong>Allowances:</strong> {{ salary.allowances }}</p>
+            <p><strong>Deductions:</strong> {{ salary.deductions }}</p>
+            <p><strong>Net Pay:</strong> {{ salary.net_salary }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Leave Request Form -->
+    <div class="card mb-3">
+        <div class="card-header">Request Leave</div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Submit Leave Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Leave History -->
+    <div class="card mb-3">
+        <div class="card-header">My Recent Leave Requests</div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for leave in leaves %}
+                    <tr>
+                        <td>{{ leave.start_date }}</td>
+                        <td>{{ leave.end_date }}</td>
+                        <td>{{ leave.reason }}</td>
+                        <td>
+                            {% if leave.status == 'Approved' %}
+                                <span class="badge bg-success">{{ leave.status }}</span>
+                            {% elif leave.status == 'Rejected' %}
+                                <span class="badge bg-danger">{{ leave.status }}</span>
+                            {% else %}
+                                <span class="badge bg-warning">{{ leave.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4">No leave requests found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
